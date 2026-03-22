@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+    height:100vh;
+}
+
+/* FONDO */
+.night{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at bottom, #00111a, #000);
+}
+
+/* TITULO */
+.titulo{
+    position:absolute;
+    top:40px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:48px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+/* MENSAJE */
+.mensaje{
+    position:absolute;
+    top:120px;
+    width:100%;
+    text-align:center;
+    color:#ffb6f0;
+    font-size:24px;
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.3);
+    font-weight:700;
+    line-height:1.6;
+    letter-spacing:1px;
+    animation: latido 2s ease-in-out infinite;
+}
+
+/* ANIMACIONES */
+@keyframes brillo {
+    0%, 100% { text-shadow: 0 0 5px white, 0 0 10px rgba(255,255,255,0.5); }
+    50% { text-shadow: 0 0 8px white, 0 0 15px rgba(255,255,255,0.6); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .titulo {
+        font-size: 32px;
+        top: 30px;
+    }
+    .mensaje {
+        font-size: 18px;
+        top: 100px;
+    }
+    #boton-musica {
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo {
+        font-size: 24px;
+        top: 20px;
+    }
+    .mensaje {
+        font-size: 14px;
+        top: 80px;
+    }
+    .girasol-central {
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+    .pascal {
+        width: 120px;
+        top: 75%;
+        left: 20%;
+    }
+    #boton-musica {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        top: 10px !important;
+        right: 10px !important;
+    }
+}
+
+@media (max-width: 320px) {
+    .titulo {
+        font-size: 18px;
+        top: 15px;
+    }
+    .mensaje {
+        font-size: 12px;
+        top: 60px;
+    }
+    .girasol-central {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    .pascal {
+        width: 100px;
+        top: 80%;
+        left: 15%;
+    }
+    #boton-musica {
+        padding: 5px 8px !important;
+        font-size: 10px !important;
+        top: 5px !important;
+        right: 5px !important;
+    }
+}
+
+/* ========================= */
+/* 🌻 GIRASOL */
+/* ========================= */
+
+.girasol-central{
+    position:absolute;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* TALLO MÁS GRANDE */
+.tallo{
+    position:absolute;
+    width:14px;
+    height:320px;
+    background: linear-gradient(#1f8f3a,#0b4d1f);
+    top:100px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+}
+
+/* HOJA */
+.hoja{
+    position:absolute;
+    width:100px;
+    height:50px;
+    background: linear-gradient(#2ecc71,#145a32);
+    border-radius:50% 0 50% 0;
+    top:220px;
+    left:50%;
+    transform:translateX(-50%) rotate(-30deg);
+    box-shadow:0 0 10px rgba(0,255,100,0.4);
+}
+
+/* FLOR */
+.flor{
+    position:relative;
+    width:220px;
+    height:220px;
+    animation: latido 4s infinite ease-in-out;
+}
+
+/* CENTRO NEGRO REAL */
+.centro{
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:
+        radial-gradient(circle at center,
+        #000 40%,
+        #111 60%,
+        #000 100%);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index: 10;
+
+    /* textura tipo semillas */
+    box-shadow:
+        inset 0 0 10px rgba(255,255,255,0.05),
+        0 0 20px rgba(255,200,0,0.2);
+}
+
+/* PÉTALOS */
+.petalo{
+    position:absolute;
+    width:60px;
+    height:120px;
+    background: linear-gradient(#fff176,#ffb300);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform-origin:center bottom;
+    transform: translate(-50%,-100%) rotate(calc(var(--i)*30deg));
+    animation: mover 3s infinite;
+    box-shadow:0 0 15px rgba(255,200,0,0.5);
+}
+
+@keyframes mover{
+    50%{
+        transform: translate(-50%,-100%) rotate(calc(var(--i)*30deg)) scale(1.1);
+    }
+}
+
+@keyframes latido{
+    50%{ transform:scale(1.05); }
+}
+
+/* LUCES */
+.linternas img{
+    position:absolute;
+    width:75px;
+    height:75px;
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* PASCAL */
+.pascal{
+    position: absolute;
+    top: 70%;
+    left: 30%;
+    width: 200px; /* Ajusta el tamaño según necesites */
+    height: auto;
+}
